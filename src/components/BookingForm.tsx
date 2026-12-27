@@ -23,6 +23,14 @@ export default function BookingForm() {
     const form = e.currentTarget;
     const fd = new FormData(form);
 
+    if (!supabase) {
+      setErrorMsg(
+        'Онлайн-запись временно недоступна. Позвоните нам: +7 (495) 123-45-67.'
+      );
+      setStatus('error');
+      return;
+    }
+
     setStatus('sending');
     setErrorMsg('');
 
